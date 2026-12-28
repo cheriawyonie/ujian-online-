@@ -1,0 +1,147 @@
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujian Online</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fce4ec;
+  padding: 15px;
+}
+
+.container {
+  background: white;
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+h1 {
+  text-align: center;
+  color: #d63384;
+}
+
+input[type="text"] {
+  width: 95%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.soal {
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  margin: 10px 0;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  background: #d63384;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#hasil {
+  margin-top: 20px;
+  text-align: center;
+  color: #9c2870;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>UJIAN ONLINE</h1>
+<p style="text-align:center">Silakan isi ujian dengan teliti!</p>
+
+<label>Nama Peserta:</label>
+<input type="text" id="nama" placeholder="Masukkan nama kamu">
+
+<form id="ujian">
+
+<div class="soal">
+<p>1. Apa kepanjangan HTML?</p>
+<label><input type="radio" name="s1" value="a"> Hyper Text Markup Language</label>
+<label><input type="radio" name="s1" value="b"> High Text Machine Language</label>
+<label><input type="radio" name="s1" value="c"> Home Tool Markup Language</label>
+</div>
+
+<div class="soal">
+<p>2. Aplikasi untuk membuka website disebut?</p>
+<label><input type="radio" name="s2" value="a"> Calculator</label>
+<label><input type="radio" name="s2" value="b"> Browser</label>
+<label><input type="radio" name="s2" value="c"> Gallery</label>
+</div>
+
+<div class="soal">
+<p>3. Tag untuk membuat paragraf adalah?</p>
+<label><input type="radio" name="s3" value="a"> &lt;h1&gt;</label>
+<label><input type="radio" name="s3" value="b"> &lt;img&gt;</label>
+<label><input type="radio" name="s3" value="c"> &lt;p&gt;</label>
+</div>
+
+<button type="submit">Kirim Jawaban</button>
+
+</form>
+
+<div id="hasil"></div>
+
+</div>
+
+<script>
+document.getElementById("ujian").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let nama = document.getElementById("nama").value.trim();
+
+  if (nama === "") {
+    alert("Isi nama terlebih dahulu!");
+    return;
+  }
+
+  let kunci = {
+    s1: "a",
+    s2: "b",
+    s3: "c"
+  };
+
+  let benar = 0;
+  let total = Object.keys(kunci).length;
+
+  for (let soal in kunci) {
+    let jawaban = document.querySelector(
+      'input[name="' + soal + '"]:checked'
+    );
+
+    if (jawaban && jawaban.value === kunci[soal]) {
+      benar++;
+    }
+  }
+
+  let nilai = Math.round((benar / total) * 100);
+
+  document.getElementById("hasil").innerHTML =
+    "Ujian selesai!<br>" +
+    "Nama: " + nama + "<br>" +
+    "Jawaban benar: " + benar + " dari " + total + "<br>" +
+    "Nilai: " + nilai;
+
+  this.querySelector("button").disabled = true;
+});
+</script>
+
+</body>
+</html>
